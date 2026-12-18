@@ -115,6 +115,34 @@ nav button[aria-current="page"]{color:var(--pri);font-weight:700}
 .sv{background:var(--surf);border:2px solid var(--line);border-radius:20px;padding:20px 14px;text-align:center;margin:12px 0;min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:6px}
 .sv.ok{border-color:var(--ok)}.sv.bad{border-color:var(--bad)}.sv .vm{font-size:13px;color:var(--mute)}
 .svin{width:100%;margin-top:12px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:26px/1.6 Amiri,"Noto Naskh Arabic",serif;text-align:center}.svin:focus{outline:none;border-color:var(--pri)}.hide{display:none}
+/* Kolom tema: grid rapi & seragam */
+.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:560px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cat{display:grid;grid-template-rows:auto auto auto 1fr auto;gap:0;min-width:0;height:100%;padding:14px;border-radius:16px;border-top-width:3px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.cat:hover{transform:translateY(-2px);box-shadow:0 6px 16px -10px hsl(var(--h) 50% 30%/.6)}
+.cat .ctop{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin-bottom:10px}
+.cat .ar{font-size:20px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cat b{font-size:14px;line-height:1.3;display:block;margin-bottom:2px}
+.cat .cd{font-size:12px;line-height:1.35;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.cat .cf{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--mute);margin-top:10px}
+.cat .cf em{font-style:normal;font-weight:700;color:color-mix(in srgb,hsl(var(--h) 60% 40%) 75%,var(--ink))}
+.cat .cic{width:36px;height:36px;font-size:19px;flex:none}
+.cat .cf>span{font-size:11.5px}
+.cat .bar{height:6px;margin:6px 0 0}
+.cat .bar i{background:hsl(var(--h) 60% 48%)}
+/* Hafalan: kolom rata kanan-kiri */
+.fg{display:grid;gap:8px;flex-wrap:initial;overflow:visible}
+.fg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fg3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fgt{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:560px){.fgt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fg>.chip{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:44px;border-radius:14px;padding:6px 10px;text-align:center;line-height:1.25}
+.fg2>.chip,.fg3>.chip{font-weight:600}
+.fg>.chip[aria-pressed="true"]:not(.t){background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.fgt>.chip.t{justify-content:flex-start;padding:6px 10px 6px 7px;min-height:52px}
+.fgt>.chip.t .tn{min-width:0;flex:1}
+.fgt>.chip:not(.t){grid-column:1/-1;font-weight:600}
+#main .fg+.btn,#main .fg~.btn[data-fc]{display:block}
 </style>
 </head>
 <body>
@@ -1188,7 +1216,7 @@ function match(i){var w=W[i],q=norm(st.q);
 function rowHtml(i){var w=W[i];return '<div class="row" style="padding:0"><button class="row" style="border:0;background:none" data-open="'+i+'"><span class="ar">'+w[0]+'</span><span class="m"><b>'+w[2]+'</b><small>'+w[1]+'</small></span><span class="tag">'+w[3]+'</span></button><span class="sb"><button class="star" data-say="'+i+'" aria-label="Dengarkan">🔊</button><button class="star" data-fav="'+i+'" aria-pressed="'+st.fav.has(i)+'" aria-label="Simpan ke favorit">'+(st.fav.has(i)?"★":"☆")+'</button></span></div>'}
 function listHtml(idx,msg){return idx.length?'<div class="list">'+idx.map(rowHtml).join("")+'</div>':'<div class="empty">'+msg+'</div>'}
 function searchBox(){return '<div class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Cari kosakata Arab atau Indonesia…" value="'+st.q.replace(/"/g,"&quot;")+'" aria-label="Cari kosakata"></div>'}
-function catsHtml(){return '<div class="cats">'+CATS.map(function(c){var n=W.filter(function(w){return w[4]==c[0]}).length,k=W.filter(function(w,i){return w[4]==c[0]&&st.known.has(i)}).length;return '<button class="cat" style="--h:'+HUE[c[0]]+'" data-cat="'+c[0]+'" aria-pressed="'+(st.cat==c[0])+'"><span class="ctop"><span class="cic">'+IC[c[0]]+'</span><span class="ar">'+c[1]+'</span></span><b>'+c[2]+'</b><span>'+c[3]+' · '+n+' kata</span><div class="bar" style="margin:6px 0 0"><i style="width:'+Math.round(k/n*100)+'%"></i></div></button>'}).join("")+'</div>'}
+function catsHtml(){return '<div class="cats">'+CATS.map(function(c){var n=W.filter(function(w){return w[4]==c[0]}).length,k=W.filter(function(w,i){return w[4]==c[0]&&st.known.has(i)}).length;return '<button class="cat" style="--h:'+HUE[c[0]]+'" data-cat="'+c[0]+'" aria-pressed="'+(st.cat==c[0])+'"><span class="ctop"><span class="cic">'+IC[c[0]]+'</span><span class="ar">'+c[1]+'</span></span><b>'+c[2]+'</b><span class="cd">'+c[3]+'</span><span class="cf"><span>'+n+' kata</span><em>'+k+'/'+n+' hafal</em></span><div class="bar"><i style="width:'+Math.round(k/n*100)+'%"></i></div></button>'}).join("")+'</div>'}
 function render(){
  var h="";
  if(st.tab=="home"){
@@ -1260,7 +1288,7 @@ function qn(){
 var FC=null;
 function fcStart(){var p=pool(st.cat),m=st.fmode||"new",a=p.filter(function(i){return m=="all"||(m=="new")==!st.known.has(i)});if(!a.length)a=p;FC={ids:shuf(a).slice(0,10),i:0,f:false,k:0};fcShow()}
 function hafalHtml(){var p=pool(st.cat),kn=p.filter(function(i){return st.known.has(i)}),m=st.fmode||"new",av=m=="new"?p.length-kn.length:m=="known"?kn.length:p.length,pc=Math.round(kn.length/p.length*100),cn=st.cat?catName(st.cat)[2]:"Semua tema";
- return '<h3 style="margin-top:8px">Kartu hafalan</h3><div class="card"><div style="display:flex;justify-content:space-between"><b>'+cn+'</b><span style="color:var(--mute)">'+kn.length+' / '+p.length+' hafal</span></div><div class="bar"><i style="width:'+pc+'%"></i></div><small style="color:var(--mute)">Pilih tema dan jenis kartu, lalu mulai sesi 10 kartu.</small></div><div class="fil" style="margin-top:12px">'+[["kartu","🃏 Kartu biasa"],["ketik","⌨️ Ketik tulisan"]].map(function(x){return '<button class="chip" data-fmt="'+x[0]+'" aria-pressed="'+((st.fmethod||"kartu")==x[0])+'">'+x[1]+'</button>'}).join("")+'</div><div class="fil">'+[["new","Belum hafal"],["all","Semua"],["known","Sudah hafal"]].map(function(x){return '<button class="chip" data-fm="'+x[0]+'" aria-pressed="'+(m==x[0])+'">'+x[1]+'</button>'}).join("")+'</div><div class="fil"><button class="chip" data-cat="" aria-pressed="'+!st.cat+'">Semua tema</button>'+tChips(0)+'</div>'+(av?'<button class="btn" data-fc="1" style="width:100%">'+(st.fmethod=="ketik"?"⌨️ Mulai ketik tulisan":"Mulai sesi")+' · '+Math.min(av,10)+' kartu</button>':'<div class="empty">'+(m=="known"?"Belum ada kata yang ditandai hafal.":"Semua kata di pilihan ini sudah hafal. 🎉 Pilih Semua untuk mengulang.")+'</div>')+'<h3>Sudah hafal ('+kn.length+')</h3>'+listHtml(kn,"Belum ada kata hafal di pilihan ini.")+(kn.length?'<p><button class="btn o" data-rs="1">Reset hafalan pilihan ini</button></p>':'')}
+ return '<h3 style="margin-top:8px">Kartu hafalan</h3><div class="card"><div style="display:flex;justify-content:space-between"><b>'+cn+'</b><span style="color:var(--mute)">'+kn.length+' / '+p.length+' hafal</span></div><div class="bar"><i style="width:'+pc+'%"></i></div><small style="color:var(--mute)">Pilih tema dan jenis kartu, lalu mulai sesi 10 kartu.</small></div><div class="fil fg fg2" style="margin-top:12px">'+[["kartu","🃏 Kartu biasa"],["ketik","⌨️ Ketik tulisan"]].map(function(x){return '<button class="chip" data-fmt="'+x[0]+'" aria-pressed="'+((st.fmethod||"kartu")==x[0])+'">'+x[1]+'</button>'}).join("")+'</div><div class="fil fg fg3">'+[["new","Belum hafal"],["all","Semua"],["known","Sudah hafal"]].map(function(x){return '<button class="chip" data-fm="'+x[0]+'" aria-pressed="'+(m==x[0])+'">'+x[1]+'</button>'}).join("")+'</div><div class="fil fg fgt"><button class="chip" data-cat="" aria-pressed="'+!st.cat+'">Semua tema</button>'+tChips(0)+'</div>'+(av?'<button class="btn" data-fc="1" style="width:100%">'+(st.fmethod=="ketik"?"⌨️ Mulai ketik tulisan":"Mulai sesi")+' · '+Math.min(av,10)+' kartu</button>':'<div class="empty">'+(m=="known"?"Belum ada kata yang ditandai hafal.":"Semua kata di pilihan ini sudah hafal. 🎉 Pilih Semua untuk mengulang.")+'</div>')+'<h3>Sudah hafal ('+kn.length+')</h3>'+listHtml(kn,"Belum ada kata hafal di pilihan ini.")+(kn.length?'<p><button class="btn o" data-rs="1">Reset hafalan pilihan ini</button></p>':'')}
 function fcShow(){if(st.fmethod=="ketik"&&FC.i<FC.ids.length)return svShow();
  if(FC.i>=FC.ids.length){addXP(FC.k*5);render();sheet('<h3 style="margin-top:0">Sesi selesai ✨</h3><p class="big" style="font-size:44px">'+FC.k+'/'+FC.ids.length+'</p><p class="lat">kata ditandai hafal · +'+FC.k*5+' XP</p><div class="acts"><button class="btn" data-fc="1">Sesi baru</button><button class="btn o" data-close="1">Tutup</button></div>');return}
  var i=FC.ids[FC.i],w=W[i];
